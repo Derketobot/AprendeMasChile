@@ -1,0 +1,188 @@
+/* --------------------------------------
+   VARIABLES — PALETA MÁGICA PASTEL
+-------------------------------------- */
+:root {
+    --color-primary: #bb7fff;
+    --color-primary-dark: #8f3feb;
+    --color-bg: #f2f2f2;
+    --color-card-bg: #FFFFFF;
+    --shadow-soft: 0 4px 12px rgba(127, 180, 255, 0.35);
+    --text-main: #bb7fff;
+}
+
+/* --------------------------------------
+   BASE
+-------------------------------------- */
+body {
+    font-family: "Nunito", sans-serif;
+    background-color: var(--color-bg);
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* --------------------------------------
+   CONTENEDOR DOS COLUMNAS
+-------------------------------------- */
+.contenedor-login {
+    display: flex;
+    gap: 40px;
+    align-items: stretch;
+}
+
+/* --------------------------------------
+   TARJETAS (Login + QR)
+-------------------------------------- */
+.login-box,
+.qr-box {
+    background-color: var(--color-card-bg);
+    padding: 35px 40px;
+    border-radius: 22px;
+    box-shadow: var(--shadow-soft);
+    width: 350px;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Títulos */
+.login-box h2,
+.qr-box h2 {
+    font-family: "Nerko One", cursive;
+    font-size: 2.2rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 20px;
+}
+
+/* --------------------------------------
+   FORMULARIO LOGIN
+-------------------------------------- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    text-align: left;
+    font-weight: bold;
+    color: var(--text-main);
+}
+
+input {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #c8dbff;
+    background-color: #f9fbff;
+    font-size: 1rem;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 5px rgba(127, 180, 255, 0.6);
+}
+
+/* Botón mágico */
+button {
+    padding: 12px;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 18px;
+    border: none;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 5px;
+}
+
+button:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* --------------------------------------
+   QR BOX
+-------------------------------------- */
+.qr-box img {
+    margin: 15px 0;
+    width: 150px;
+    height: 150px;
+}
+
+/* --------------------------------------
+   MENSAJES Y LINKS
+-------------------------------------- */
+.error-msg {
+    color: red;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary-dark);
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* --------------------------------------
+   RESPONSIVE
+-------------------------------------- */
+@media (max-width: 800px) {
+    .contenedor-login {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .login-box,
+    .qr-box {
+        width: 100%;
+    }
+}
+
+.contenedor-login-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo-login img {
+    width: 1000px;
+    filter: drop-shadow(0px 3px 8px rgba(0,0,0,0.15));
+    animation: fadeIn 0.6s ease;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.divisor-vertical {
+    width: 2px;
+    background: linear-gradient(to bottom, #bb7fff, #8f3feb);
+    border-radius: 10px;
+}
+
+.contenedor-login {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.qr-box img {
+    width: 160px;
+    height: 160px;
+}
+
+

@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><title>Generar QR</title></head><body>
+<h2>Generar QR para {{ curso.nombre }}</h2>
+<form method="post">{% csrf_token %}
+  <p>Se generará un token válido por 24 horas (configurable).</p>
+  <button type="submit">Generar token y QR</button>
+</form>
+<p><a href="/profesor/">Volver</a></p>
+</body></html>

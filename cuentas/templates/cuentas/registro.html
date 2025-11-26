@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro</title>
+    <link rel="stylesheet" href="{% static 'css/registro.css' %}?v=1000">
+</head>
+<body>
+
+<div class="register-card">
+
+    <h2>Crear Cuenta 🔐</h2>
+
+    {% if error %}
+        <p class="error-msg">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input name="username" placeholder="Usuario" required>
+        <input name="email" placeholder="Correo electrónico" type="email">
+        <input type="password" name="password" placeholder="Contraseña" required>
+
+        <label style="font-weight:bold; text-align:left; color:#355d8c;">Rol</label>
+        <select name="rol" required>
+            <option value="profesor">Profesor</option>
+            <option value="apoderado">Apoderado</option>
+        </select>
+
+        <button type="submit">Registrar</button>
+    </form>
+
+</div>
+
+</body>
+</html>
+
+
+

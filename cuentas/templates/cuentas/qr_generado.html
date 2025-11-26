@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><title>QR generado</title></head><body>
+<h2>QR generado para {{ curso.nombre }}</h2>
+<p>URL: <code>{{ url }}</code></p>
+<p>Token: {{ token }}</p>
+<img src="data:image/png;base64,{{ img_b64 }}" alt="QR"><br>
+<p>Descarga o imprime el QR.</p>
+<p><a href="/profesor/">Volver al panel</a></p>
+</body></html>
+

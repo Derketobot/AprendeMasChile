@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escritorio del Alumno | AprendeMás Chile</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FUENTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Nunito&family=Comic+Relief&family=Nerko+One:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS ALUMNO -->
+    <link rel="stylesheet" href="{% static 'css/Alumno.css' %}?v=100">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header d-flex align-items-center justify-content-between">
+
+        <div class="logo-container">
+            <img src="{% static 'media/AMC.png' %}" alt="AprendeMás Logo" class="logo-img">
+        </div>
+
+        <h1 class="text-center flex-grow-1">AprendeMás Chile 📚</h1>
+
+        <div id="user-profile" class="user-profile text-end me-3">
+            {% if user.is_authenticated %}
+                <p class="m-0"><strong>Alumno:</strong> {{ user.username }}</p>
+                <p class="m-0"><strong>Curso:</strong> {{ user.alumno.curso }}</p>
+            {% else %}
+                <p>No has iniciado sesión</p>
+            {% endif %}
+        </div>
+
+        <!-- BOTÓN DE LOGOUT -->
+        <a href="{% url 'logout' %}" class="logout-btn">Cerrar sesión</a>
+
+    </header>
+
+    <!-- MAIN -->
+    <main class="container mt-4">
+
+        <!-- TAREAS -->
+        <section class="tasks-section mb-5">
+            <h2>🚀 Mis Módulos Pendientes</h2>
+            <div id="pending-tasks" class="task-grid">
+                <!-- Se carga dinámicamente con Alumno.js -->
+            </div>
+        </section>
+
+        <!-- INSIGNIAS -->
+        <section class="rewards-section">
+            <h2>🏆 Mis Insignias Ganadas</h2>
+            <div id="rewards-gallery" class="rewards-grid">
+                <!-- Se carga dinámicamente con Alumno.js -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer text-center p-3 mt-4">
+        <p>¡Sigue aprendiendo y ganando insignias individuales! (Mecánica no competitiva)</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="{% static 'js/Alumno.js' %}"></script>
+
+</body>
+</html>
+

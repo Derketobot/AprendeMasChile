@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Profesor | AprendeMás Chile</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FUENTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Nunito&family=Comic+Relief&family=Nerko+One:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS PROFESOR -->
+    <link rel="stylesheet" href="{% static 'css/Profesor.css' %}?v=1000">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo-container">
+            <img src="{% static 'media/AMC.png' %}" alt="AprendeMás Logo" class="logo-img">
+        </div>
+
+        <h1 class="logo">Panel de Profesor 🧑‍🏫</h1>
+
+        <div id="user-profile" class="user-profile text-end">
+            {% if user.is_authenticated %}
+                <span class="user-name">Profesor(a): {{ username.first_name }} {{ username.last_name }}</span>
+            {% else %}
+                <span class="user-name">Profesor no identificado</span>
+            {% endif %}
+            <span class="avatar">🎓</span>
+        </div>
+
+    </header>
+
+    <!-- MAIN -->
+    <main class="container mt-4">
+
+        <!-- CREACIÓN Y ASIGNACIÓN DE MÓDULOS -->
+        <section class="assignment-section card p-4 mb-5">
+
+            <h2>Creación y Asignación de Módulos (RF01, RF02)</h2>
+
+            <form id="assignment-form" class="assignment-form mt-3">
+
+                <!-- ALUMNOS -->
+                <div class="form-group mb-3">
+                    <label for="student-select" class="form-label">Alumno a Asignar:   </label>
+                    <select id="student-select" class="form-select" required>
+                        <option value="">-- Seleccione Alumno --</option>
+                        <!-- Se llenará por Profesor.js -->
+                    </select>
+                </div>
+
+                <!-- MÓDULOS -->
+                <div class="form-group mb-3">
+                    <label for="module-select" class="form-label">Módulo Personalizado:   </label>
+                    <select id="module-select" class="form-select" required>
+                        <option value="">-- Seleccione Módulo --</option>
+                        <option value="1">Lenguaje: Consonantes Fáciles</option>
+                        <option value="2">Matemática: Suma Simple (&lt;10)</option>
+                        <option value="3">Ciencias: Ciclo de Vida</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="action-button primary-btn mt-2">
+                    Asignar Módulo
+                </button>
+
+                <p id="assignment-status" class="status-message mt-3"></p>
+
+            </form>
+        </section>
+
+        <!-- PROGRESO DE ALUMNOS -->
+        <section class="progress-section">
+
+            <h2 class="section-title mb-3">Progreso de Alumnos (Reporte)</h2>
+
+            <div id="student-list" class="student-grid mb-4">
+                <!-- Se llena dinámicamente -->
+            </div>
+
+            <button class="action-button secondary-btn" onclick="downloadReport()">
+                Descargar Reporte Completo 📄
+            </button>
+
+        </section>
+
+        <!-- BOTÓN DE LOGOUT -->
+        <a href="{% url 'logout' %}" class="logout-btn">Cerrar sesión</a>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer text-center p-3 mt-4">
+        <p>© AprendeMás Chile | Herramientas de Gestión Docente.</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="{% static 'js/Profesor.js' %}"></script>
+
+</body>
+</html>

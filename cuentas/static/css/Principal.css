@@ -1,0 +1,146 @@
+body {
+    font-family: "Nunito", sans-serif;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* --------------------------------------
+   HEADER
+-------------------------------------- */
+.header {
+    background-color: #cfe7ff; /* Pastel casi blanco */
+    color: #333;
+    padding: 25px 25px;
+    text-align: center;
+    border-bottom: 1px solid #ececec;
+    max-width: 1250px;   /* Ajusta este valor */
+    margin: 2px auto 0 auto;
+    border-radius: 25px;
+}
+
+.header h1 {
+    font-family: "Nerko One", sans-serif;
+    font-size: 3rem;
+    margin: 0;
+    color: #497ceb;
+}
+
+.header p {
+    font-family: "Nunito", sans-serif;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    color: #7797db;
+}
+
+/* Contenedor del logo */
+.logo-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+/* Imagen del logo */
+.logo-img {
+    width: 120px;        /* Ajusta el tamaño según necesites */
+    height: auto;
+    object-fit: contain;
+    display: block;
+
+    transition: transform 0.3s ease;
+}
+
+/* Efecto pequeño al pasar el mouse */
+.logo-img:hover {
+    transform: scale(1.05);
+}
+
+
+/* --------------------------------------
+   CONTENEDOR
+-------------------------------------- */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.container h2 {
+    font-family: "Comic Relief", sans-serif;
+    font-size: 1.8rem;
+    color: #333;
+}
+
+/* --------------------------------------
+   GRID DE ROLES
+-------------------------------------- */
+.roles-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.role-card {
+    background-color: #F9FAFB; /* Misma base pastel del header */
+    border-radius: 16px;
+    padding: 30px 20px;
+    width: 28%;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+    font-family: "Nunito", sans-serif;
+}
+
+.role-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.role-card h3 {
+    font-family: "Nerko One", cursive;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* Íconos */
+.icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+/* --------------------------------------
+   COLORES PASTEL POR ROL (solo texto)
+-------------------------------------- */
+.professor-role h3,
+.professor-role p {
+    color: #7FB4FF; /* Pastel azul */
+}
+
+.student-role h3,
+.student-role p {
+    color: #FFBC7A; /* Pastel naranja suave */
+}
+
+.parent-role h3,
+.parent-role p {
+    color: #9EDFB1; /* Pastel verde suave */
+}
+
+/* --------------------------------------
+   PIE
+-------------------------------------- */
+.footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 60px;
+    color: #8b8b8b;
+    font-size: 0.9rem;
+    border-top: 1px solid #ececec;
+}
